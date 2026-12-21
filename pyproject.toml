@@ -1,0 +1,12 @@
+[tool.uv.workspace]
+members = ["backend"]
+
+[dependency-groups]
+dev = ["pytest", "pytest-django", "ruff"]
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "config.settings.local"
+pythonpath = ["backend"]
+
+[tool.ruff]
+target-version = "py312"

@@ -1,0 +1,10 @@
+# Verification
+
+After bootstrap run make test lint typecheck and .venv/bin/python backend/manage.py check. The current pytest-django test uses the request client without database access. Vitest renders the landing page. Check both HTTP roots manually and run docker compose ps after make infra-up.
+
+Future gates
+- Test immutable publication, permissions, serializer leaks, migrations and atomic progress with pytest-django and PostgreSQL.
+- Test perfect, shuffled, missing, duplicate, unexpected, nonfinite and malformed predictions plus equality and both metric directions. Target 95% evaluator and 85% service coverage.
+- Use controlled Docker fixtures for network, secret and label isolation, read-only inputs, deadlines, CPU, memory, processes, logs, links and cleanup.
+- Exercise real Redis and Celery with duplicate delivery, broker loss, worker interruption and recovery.
+- Use Playwright to filter, preview, edit, run, submit, compare, restore and verify progress for both task types. Include failed attempts. Gate releases on a clean build, no migration drift and all reference solutions passing.
