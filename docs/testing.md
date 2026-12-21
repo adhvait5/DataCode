@@ -1,6 +1,6 @@
 # Verification
 
-After bootstrap run make test lint typecheck and .venv/bin/python backend/manage.py check. The current pytest-django test uses the request client without database access. Vitest renders the landing page. Check both HTTP roots manually and run docker compose ps after make infra-up.
+After bootstrap run make test lint typecheck and .venv/bin/python backend/manage.py check. pytest-django applies migrations to a separate test database (test_datacode by default). The database role needs CREATEDB. Tests exercise UUID identity, constraints, private storage, Admin permissions and simulated service failures. Run make migration-check after changes. Vitest renders the landing page. Check both HTTP roots manually and run docker compose ps after make infra-up.
 
 Future gates
 - Test immutable publication, permissions, serializer leaks, migrations and atomic progress with pytest-django and PostgreSQL.

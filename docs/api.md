@@ -1,6 +1,6 @@
 # HTTP contracts
 
-Currently GET / on Django returns {"service":"DataCode"}. Future routes use /api/v1/ and trailing slashes.
+Currently GET / on Django returns {"service":"DataCode"}. GET /health/ checks liveness. GET /ready/ tests PostgreSQL and Redis and returns 503 on dependency failure. /admin/ requires staff credentials. Future candidate routes use /api/v1/ and trailing slashes.
 
 GET problems/ accepts difficulty, category and status. GET problems/{slug}/ returns the published revision, starter code and metric. Child routes dataset/preview/, dataset/dictionary/, dataset/files/{name}/ and benchmarks/ expose approved public fields only.
 

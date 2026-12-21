@@ -5,21 +5,34 @@ doctor:
 env:
 	@umask 077; test -e .env || sed "s/^DJANGO_SECRET_KEY=.*/DJANGO_SECRET_KEY=$$(openssl rand -hex 40)/" .env.example > .env
 bootstrap: env
-	uv sync --all-packages --locked
-	pnpm install --frozen-lockfile
+	env uv sync --all-packages --locked
+	env pnpm install --frozen-lockfile
 infra-up:
 	docker compose up -d --wait
 infra-down:
 	docker compose down
 frontend:
-	pnpm --filter web dev
+	env pnpm --filter web dev
 backend:
 	.venv/bin/python backend/manage.py runserver 127.0.0.1:8000
 test:
 	.venv/bin/pytest backend
-	pnpm --filter web test
+	env pnpm --filter web test
 lint:
 	.venv/bin/ruff check backend
-	pnpm --filter web lint
+	env pnpm --filter web lint
 typecheck:
-	pnpm --filter web typecheck
+	env pnpm --filter web typecheck
+
+DJANGO = .venv/bin/python backend/manage.py
+.PHONY: migrations migrate migration-check create-local-user createsuperuser shell check test-backend
+migrations:
+	$(DJANGO) makemigrations
+migrate createsuperuser shell check:
+	$(DJANGO) $@
+migration-check:
+	$(DJANGO) makemigrations --check --dry-run
+create-local-user:
+	$(DJANGO) create_local_user
+test-backend:
+	.venv/bin/pytest backend

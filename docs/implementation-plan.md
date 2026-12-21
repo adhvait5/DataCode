@@ -3,7 +3,7 @@
 Review each phase independently. Keep candidate authentication UI, public deployment, AI, payments and leaderboards deferred.
 
 0. Foundation. Verify locked installs, Django checks, both server responses, Compose health and smoke tests.
-1. Django core. Create six apps, custom user, migrations, practice identity and Admin. Verify fresh PostgreSQL migration and staff access.
+1. Django core (implemented). Create six apps, custom user, migrations, practice identity and Admin. Verify fresh PostgreSQL migration and staff access.
 2. Content. Import deterministic churn and housing drafts, validate storage and dictionaries, test public serializers with fixtures. Keep drafts private.
 3. Evaluation. Implement independent CSV validation and metrics, add baseline and reference sources. Verify known scores and malformed inputs.
 4. Runner. Build pinned ARM64 ML image and test restricted execution, output handling and cleanup with both benchmarks.

@@ -1,4 +1,4 @@
-# Proposed PostgreSQL schema
+# Phase 1 PostgreSQL schema
 
 UUID primary keys and timezone-aware timestamps throughout. Protect historical foreign keys from deletion.
 

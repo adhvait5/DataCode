@@ -5,8 +5,14 @@ members = ["backend"]
 dev = ["pytest", "pytest-django", "ruff"]
 
 [tool.pytest.ini_options]
-DJANGO_SETTINGS_MODULE = "config.settings.local"
+DJANGO_SETTINGS_MODULE = "config.settings.test"
 pythonpath = ["backend"]
 
 [tool.ruff]
 target-version = "py312"
+
+# Django consumes class-level metadata on ModelAdmin, Meta and Migration.
+[tool.ruff.lint.per-file-ignores]
+"**/admin.py" = ["RUF012"]
+"**/models.py" = ["RUF012"]
+"**/migrations/*.py" = ["RUF012"]

@@ -1,6 +1,6 @@
 # Architecture
 
-Phase 0 contains frontend/src/app, backend/config and Compose. The remaining design is planned.
+Phase 1 implements six Django apps, PostgreSQL persistence, draft Admin, health probes and a local practice identity. The candidate API, queue and grading flow below are planned.
 
 Next.js and Monaco → same-origin /api/v1 proxy → Django REST Framework → PostgreSQL. Admin shares the Django service layer. Local practice uses a non-staff identity separate from the administrator. Preserve CSRF checks on writes.
 
