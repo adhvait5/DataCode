@@ -11,4 +11,10 @@ Future gates
 
 Phase 2 tests regenerate both seeds in temporary storage, check repeated imports and conflicts, simulate published fixtures, exercise draft cloning, verify allowlisted downloads and reject malformed uploads and checksum drift. No development records are published.
 
-Phase 3 adds tests/evaluator to make test. Run `.venv/bin/python -m pytest tests/evaluator` for just the scoring contract. Tests cover all eight metrics, ties, precision, CSV limits, ID alignment, private input errors and both regenerated datasets. Benchmark scripts are syntax checked only. Execute them in the restricted Phase 4 runner.
+Phase 3 adds tests/evaluator to make test. Run `.venv/bin/python -m pytest tests/evaluator` for just the scoring contract. Tests cover all eight metrics, ties, precision, CSV limits, ID alignment, private input errors and both regenerated datasets. The evaluator suite syntax checks benchmark scripts. The Phase 4 suite executes them in Docker.
+
+## Phase 4
+
+`make test` includes runner limit validation, cleanup on simulated Docker failures and log bounds without launching containers. With local Docker Desktop running, use `make runner-image` then `make test-runner`. The opt-in integration harness stands in for the future worker. It regenerates checksum-verified fixtures in temporary storage, executes each script separately and grades returned CSV bytes outside Docker. Both baselines must miss their threshold and both references must pass. No draft is published.
+
+The suite verifies user identity, capabilities, seccomp, no-new-privileges, public inputs, read-only mounts, scratch limits, network isolation, cgroup quotas, OOM handling, deadlines, combined log bounds, missing and oversized output, symbolic and hard links, FIFOs and container cleanup.

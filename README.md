@@ -34,4 +34,15 @@ After migrations run `make seed` and `make validate-problems`. Inspect Customer 
 
 ## Phase 3 evaluation
 
-The [grading engine](docs/evaluation-engine.md) scores CSV bytes independently of Django. Run `.venv/bin/python -m pytest tests/evaluator` for its tests. The four benchmark scripts await the Phase 4 sandbox. Both tasks remain drafts.
+The [grading engine](docs/evaluation-engine.md) scores CSV bytes independently of Django. Run `.venv/bin/python -m pytest tests/evaluator` for its tests. Both tasks remain drafts.
+
+## Phase 4 local runner
+
+On Apple Silicon with Docker Desktop running, build and verify the restricted Python image.
+
+```sh
+make runner-image
+make test-runner
+```
+
+The image contains NumPy, pandas, SciPy, scikit-learn and XGBoost. The integration suite runs all four benchmark scripts in disposable containers. See the [worker contract and local security limits](docs/execution-security.md). Celery integration and publication remain scheduled for Phase 5.

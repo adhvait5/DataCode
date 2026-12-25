@@ -16,10 +16,10 @@ frontend:
 backend:
 	.venv/bin/python backend/manage.py runserver 127.0.0.1:8000
 test:
-	.venv/bin/pytest backend tests/evaluator
+	.venv/bin/pytest backend tests/evaluator tests/runner
 	env pnpm --filter web test
 lint:
-	.venv/bin/ruff check backend packages/evaluator tests/evaluator problem_bank/*/*/v*/baseline.py problem_bank/*/*/v*/reference.py
+	.venv/bin/ruff check backend packages/runner tests/runner tests/integration/test_runner.py packages/evaluator tests/evaluator problem_bank/*/*/v*/baseline.py problem_bank/*/*/v*/reference.py
 	env pnpm --filter web lint
 typecheck:
 	env pnpm --filter web typecheck
@@ -44,3 +44,9 @@ seed: generate-datasets
 	$(DJANGO) seed_problems
 validate-problems:
 	$(DJANGO) validate_problems
+
+.PHONY: runner-image test-runner
+runner-image:
+	docker build --platform linux/arm64 -t datacode-runner:phase4 packages/runner/image
+test-runner:
+	env DATACODE_TEST_RUNNER=1 .venv/bin/pytest -q -s tests/integration/test_runner.py
