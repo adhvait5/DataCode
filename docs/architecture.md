@@ -9,3 +9,5 @@ Django apps own users, problems, datasets, submissions, evaluations and progress
 Keep PostgreSQL and Redis in Compose, application processes on macOS and disposable execution containers separate. This keeps hot reload simple and Docker access outside HTTP handlers.
 
 See [API](api.md), [Admin](django-admin.md) and [grading](evaluation-engine.md).
+
+Phase 2 adds a read-only DRF catalog under /api/v1/. A shared selector enforces publication visibility. Explicit serializers exclude file paths, private labels, hashes and benchmark sources. Public file requests must match the allowlist and recorded checksum. Django Admin owns draft edits after initial import.

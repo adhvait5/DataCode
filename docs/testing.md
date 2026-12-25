@@ -8,3 +8,5 @@ Future gates
 - Use controlled Docker fixtures for network, secret and label isolation, read-only inputs, deadlines, CPU, memory, processes, logs, links and cleanup.
 - Exercise real Redis and Celery with duplicate delivery, broker loss, worker interruption and recovery.
 - Use Playwright to filter, preview, edit, run, submit, compare, restore and verify progress for both task types. Include failed attempts. Gate releases on a clean build, no migration drift and all reference solutions passing.
+
+Phase 2 tests regenerate both seeds in temporary storage, check repeated imports and conflicts, simulate published fixtures, exercise draft cloning, verify allowlisted downloads and reject malformed uploads and checksum drift. No development records are published.

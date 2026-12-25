@@ -1,7 +1,10 @@
 from common.admin import ProtectedAdmin
+from django import forms
 from django.contrib import admin
+from django.core.exceptions import ValidationError
 
 from .models import Dataset, DatasetColumn, DatasetVersion
+from .validation import FILES, validate, verify
 
 
 @admin.register(Dataset)
@@ -20,8 +23,48 @@ def locked(version):
     return version.problemversion_set.exclude(status="DRAFT").exists()
 
 
+class DatasetForm(forms.ModelForm):
+    class Meta:
+        model = DatasetVersion
+        exclude = ("train_row_count", "test_row_count", "checksums")
+
+    def clean(self):
+        cleaned = super().clean()
+        if not self.errors:
+            data = DatasetVersion(
+                **{
+                    key: cleaned[key]
+                    for key in [
+                        *FILES.values(),
+                        "id_column",
+                        "target_column",
+                        "prediction_column",
+                    ]
+                }
+            )
+            for key, value in validate(data).items():
+                setattr(self.instance, key, value)
+        return cleaned
+
+
 @admin.register(DatasetVersion)
 class VersionAdmin(ProtectedAdmin):
+    form = DatasetForm
+    actions = ("check_data",)
+
+    @admin.action(description="Validate files, checksums and data dictionary")
+    def check_data(self, request, queryset):
+        for data in queryset:
+            try:
+                verify(data)
+            except ValidationError as exc:
+                self.message_user(request, f"{data}: {exc}", level="ERROR")
+            else:
+                self.message_user(request, f"{data}: valid")
+
+    def get_inlines(self, request, obj):
+        return [] if obj and locked(obj) else self.inlines
+
     inlines = [ColumnInline]
     list_display = ["dataset", "version", "train_row_count", "test_row_count"]
     search_fields = ["dataset__name"]

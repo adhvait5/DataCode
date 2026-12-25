@@ -13,3 +13,4 @@ __pycache__/
 .DS_Store
 .pnpm-store/
 frontend/next-env.d.ts
+/problem_bank/*/*/v*/**.csv

@@ -36,3 +36,11 @@ create-local-user:
 	$(DJANGO) create_local_user
 test-backend:
 	.venv/bin/pytest backend
+
+.PHONY: seed validate-problems generate-datasets
+generate-datasets:
+	.venv/bin/python scripts/generate_datasets.py
+seed: generate-datasets
+	$(DJANGO) seed_problems
+validate-problems:
+	$(DJANGO) validate_problems

@@ -1,0 +1,15 @@
+{
+  "title": "House Price Prediction",
+  "difficulty": "EASY",
+  "seed": 73,
+  "placeholder": 350000,
+  "category": "Real Estate",
+  "task_type": "REGRESSION",
+  "business_context": "An appraisal team needs an initial sale price estimate for each new listing before a human review.",
+  "evaluation": {
+    "metric": "RMSE",
+    "direction": "MINIMIZE",
+    "acceptance_threshold": 45000,
+    "prediction_type": "NUMERIC"
+  }
+}

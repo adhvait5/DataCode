@@ -1,0 +1,15 @@
+{
+  "title": "Customer Churn Prediction",
+  "difficulty": "EASY",
+  "seed": 42,
+  "placeholder": 0.5,
+  "category": "Customer Analytics",
+  "task_type": "BINARY_CLASSIFICATION",
+  "business_context": "A subscription provider can call only a fraction of its subscribers. Help the retention team prioritize customers likely to cancel next month.",
+  "evaluation": {
+    "metric": "ROC_AUC",
+    "direction": "MAXIMIZE",
+    "acceptance_threshold": 0.7,
+    "prediction_type": "PROBABILITY"
+  }
+}

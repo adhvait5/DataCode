@@ -1,0 +1,27 @@
+{
+  "customer_id": [
+    "integer",
+    "Unique record identifier. Exclude from training."
+  ],
+  "tenure": [
+    "integer",
+    "Completed months of service"
+  ],
+  "contract": [
+    "category",
+    "Current billing term"
+  ],
+  "tickets": [
+    "integer",
+    "Support requests over the past quarter"
+  ],
+  "monthly_charges": [
+    "integer",
+    "Monthly charge in USD",
+    true
+  ],
+  "churn": [
+    "integer",
+    "1 if canceled next month, otherwise 0"
+  ]
+}

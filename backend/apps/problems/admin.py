@@ -1,7 +1,9 @@
 from common.admin import ProtectedAdmin
 from django.contrib import admin
+from django.core.exceptions import ValidationError
 
 from .models import Category, Problem, ProblemVersion
+from .services import check_revision, clone_draft
 
 
 @admin.register(Category)
@@ -20,6 +22,24 @@ class ProblemAdmin(ProtectedAdmin):
 
 @admin.register(ProblemVersion)
 class RevisionAdmin(ProtectedAdmin):
+    actions = ("validate_draft", "new_draft")
+
+    @admin.action(description="Copy into a new draft revision", permissions=["add"])
+    def new_draft(self, request, queryset):
+        for source in queryset:
+            draft = clone_draft(source)
+            self.message_user(request, f"Created {draft}")
+
+    @admin.action(description="Validate content, dataset and scoring configuration")
+    def validate_draft(self, request, queryset):
+        for revision in queryset:
+            try:
+                check_revision(revision)
+            except ValidationError as exc:
+                self.message_user(request, f"{revision}: {exc}", level="ERROR")
+            else:
+                self.message_user(request, f"{revision}: valid")
+
     list_display = ["problem", "version", "status", "task_type"]
     list_filter = ["status", "task_type"]
     search_fields = ["problem__title"]

@@ -1,0 +1,27 @@
+{
+  "property_id": [
+    "integer",
+    "Unique record identifier. Exclude from training."
+  ],
+  "area": [
+    "integer",
+    "Interior area in square feet"
+  ],
+  "age": [
+    "integer",
+    "Years since construction",
+    true
+  ],
+  "zone": [
+    "category",
+    "Market district"
+  ],
+  "bedrooms": [
+    "integer",
+    "Number of bedrooms"
+  ],
+  "sale_price": [
+    "integer",
+    "Final sale price in USD"
+  ]
+}

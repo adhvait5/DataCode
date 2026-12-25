@@ -4,4 +4,4 @@ Create a separate staff superuser. Edit draft descriptions, categories, difficul
 
 ## Phase 1 availability
 
-Use make createsuperuser and sign in at /admin/. Create dataset metadata, a dataset version and dictionary columns before linking a problem draft. Only use trusted development fixtures. File validation is deferred to Phase 2. Private uploads have no download URL. Status, benchmark scores and execution history are read-only. Publication, benchmark execution and cloning are future operations.
+Use make createsuperuser and sign in at /admin/. Create dataset metadata, a dataset version and dictionary columns before linking a problem draft. Only use trusted development fixtures. Phase 2 validates uploads and adds dataset and problem validation actions. Private uploads have no download URL. Status, benchmark scores and execution history are read-only. Draft cloning is available. Publication and benchmark execution remain deferred.

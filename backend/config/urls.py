@@ -2,7 +2,7 @@ from django.conf import settings
 from django.contrib import admin
 from django.db import DatabaseError, connection
 from django.http import JsonResponse
-from django.urls import path
+from django.urls import include, path
 from redis import Redis, RedisError
 
 admin.site.site_header = "DataCode Administration"
@@ -44,6 +44,7 @@ def ready(request):
 
 
 urlpatterns = [
+    path("api/v1/", include("apps.problems.urls")),
     path("", index),
     path("admin/", admin.site.urls),
     path("health/", health),

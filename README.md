@@ -1,6 +1,6 @@
 # DataCode
 
-Local machine learning interview practice for classification and regression. Phase 1 includes the Django database, draft administration, practice identity and dependency checks. The Next.js page remains a placeholder until the candidate UI phase.
+Local machine learning interview practice for classification and regression. Phase 2 includes the Django database, draft administration, practice identity and dependency checks. The Next.js page remains a placeholder until the candidate UI phase.
 
 ## Start on macOS
 
@@ -27,3 +27,7 @@ Run `make test lint typecheck` after bootstrap. See [development](docs/local-dev
 ## Design
 
 Read the [architecture](docs/architecture.md), [schema](docs/database-schema.md), [security boundaries](docs/execution-security.md) and [roadmap](docs/implementation-plan.md). See [authoring](docs/problem-authoring.md) for the planned content workflow.
+
+## Phase 2 problem bank
+
+After migrations run `make seed` and `make validate-problems`. Inspect Customer Churn Prediction and House Price Prediction in [Admin](http://127.0.0.1:8000/admin/problems/problemversion/). Both remain drafts until Phase 5. See [candidate endpoints](docs/api.md) and [dataset authoring](docs/problem-authoring.md).

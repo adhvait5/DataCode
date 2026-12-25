@@ -1,0 +1,6 @@
+{
+  "train.csv": "2acc7fde5d5a8d1a856ce1fb43a5678633d3cfdfcfc79a51c29c93337003cc53",
+  "test.csv": "d1e1bdcc4214e2f4a22925bac60199a4f56b2eaf686f00c37a818e59ac13bca4",
+  "labels.csv": "3da40ff90e7d1ed4383f12bfdceb62922aa2b133fdd37c68ae6f79c9112c815a",
+  "sample_submission.csv": "4b97e0a770775d7d8d2211754f9d6b55466c4315a6d5d3bb1db16b700f361ece"
+}
