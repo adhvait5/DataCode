@@ -79,9 +79,7 @@ def _exec(name, script, limit, deadline):
     buffers = [bytearray(), bytearray()]
     remaining = limit
     truncated = False
-    command = ["docker", "exec", name, "python", "-IBu"]
-    if script == "/collect.py":
-        command.append("-S")
+    command = ["docker", "exec", name, "python", "-IBuS"]
     with (
         subprocess.Popen(
             [*command, script],
@@ -124,7 +122,7 @@ def _execute(name, image, seconds, mode):
     truncated = False
     predictions = None
     try:
-        code, out, err, truncated = _exec(name, "solution.py", LOG_LIMIT, deadline)
+        code, out, err, truncated = _exec(name, "/supervise.py", LOG_LIMIT, deadline)
         status = "RUNTIME_ERROR" if code else "COMPLETED"
         if not code:
             result, data, diagnostics, overflow = _exec(

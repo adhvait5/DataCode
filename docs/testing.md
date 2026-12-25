@@ -18,3 +18,5 @@ Phase 3 adds tests/evaluator to make test. Run `.venv/bin/python -m pytest tests
 `make test` includes runner limit validation, cleanup on simulated Docker failures and log bounds without launching containers. With local Docker Desktop running, use `make runner-image` then `make test-runner`. The opt-in integration harness stands in for the future worker. It regenerates checksum-verified fixtures in temporary storage, executes each script separately and grades returned CSV bytes outside Docker. Both baselines must miss their threshold and both references must pass. No draft is published.
 
 The suite verifies user identity, capabilities, seccomp, no-new-privileges, public inputs, read-only mounts, scratch limits, network isolation, cgroup quotas, OOM handling, deadlines, combined log bounds, missing and oversized output, symbolic and hard links, FIFOs and container cleanup.
+
+Rebuild with `make runner-image` after supervisor changes. The Docker suite checks that detached children holding log pipes and a full PID table both allow the original predictions to be collected before the deadline. Each case also checks container cleanup.

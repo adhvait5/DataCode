@@ -4,6 +4,6 @@ COPY requirements.txt /requirements.txt
 RUN python -m pip install --no-cache-dir --only-binary=:all: --require-hashes -r /requirements.txt && python -m pip check
 WORKDIR /work
 RUN mkdir data output && touch solution.py && python -c "import numpy, pandas, scipy, sklearn, xgboost"
-COPY collect.py /collect.py
+COPY collect.py supervise.py /
 USER 65532:65532
 CMD ["sleep", "90"]

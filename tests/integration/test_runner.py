@@ -148,3 +148,36 @@ def test_logs():
 def test_memory():
     result = execute("x = bytearray(160 * 1024**2)", memory_limit_mb=64)
     assert result.status == "MEMORY_LIMIT_EXCEEDED", result.stderr
+
+
+@pytest.mark.parametrize("exhaust", [False, True])
+def test_reap_before_collection(exhaust):
+    # Keep inherited log pipes open in one case. In the other, leave no
+    # process slots for a new collector until the supervisor drains children.
+    source = f"""
+import os
+import time
+from pathlib import Path
+
+Path("output/predictions.csv").write_bytes(b"x,prediction\\n1,0\\n")
+while True:
+    try:
+        child = os.fork()
+    except BlockingIOError:
+        print("limit reached")
+        break
+    if child == 0:
+        os.setsid()
+        if {exhaust}:
+            os.close(1)
+            os.close(2)
+        time.sleep(30)
+        os._exit(0)
+    if not {exhaust}:
+        break
+"""
+    result = execute(source, time_limit_seconds=5)
+    assert result.status == "COMPLETED", result.stderr
+    assert result.predictions == b"x,prediction\n1,0\n"
+    if exhaust:
+        assert "limit reached" in result.stdout
