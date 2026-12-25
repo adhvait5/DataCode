@@ -31,3 +31,7 @@ Read the [architecture](docs/architecture.md), [schema](docs/database-schema.md)
 ## Phase 2 problem bank
 
 After migrations run `make seed` and `make validate-problems`. Inspect Customer Churn Prediction and House Price Prediction in [Admin](http://127.0.0.1:8000/admin/problems/problemversion/). Both remain drafts until Phase 5. See [candidate endpoints](docs/api.md) and [dataset authoring](docs/problem-authoring.md).
+
+## Phase 3 evaluation
+
+The [grading engine](docs/evaluation-engine.md) scores CSV bytes independently of Django. Run `.venv/bin/python -m pytest tests/evaluator` for its tests. The four benchmark scripts await the Phase 4 sandbox. Both tasks remain drafts.

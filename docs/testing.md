@@ -10,3 +10,5 @@ Future gates
 - Use Playwright to filter, preview, edit, run, submit, compare, restore and verify progress for both task types. Include failed attempts. Gate releases on a clean build, no migration drift and all reference solutions passing.
 
 Phase 2 tests regenerate both seeds in temporary storage, check repeated imports and conflicts, simulate published fixtures, exercise draft cloning, verify allowlisted downloads and reject malformed uploads and checksum drift. No development records are published.
+
+Phase 3 adds tests/evaluator to make test. Run `.venv/bin/python -m pytest tests/evaluator` for just the scoring contract. Tests cover all eight metrics, ties, precision, CSV limits, ID alignment, private input errors and both regenerated datasets. Benchmark scripts are syntax checked only. Execute them in the restricted Phase 4 runner.

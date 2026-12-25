@@ -16,10 +16,10 @@ frontend:
 backend:
 	.venv/bin/python backend/manage.py runserver 127.0.0.1:8000
 test:
-	.venv/bin/pytest backend
+	.venv/bin/pytest backend tests/evaluator
 	env pnpm --filter web test
 lint:
-	.venv/bin/ruff check backend
+	.venv/bin/ruff check backend packages/evaluator tests/evaluator problem_bank/*/*/v*/baseline.py problem_bank/*/*/v*/reference.py
 	env pnpm --filter web lint
 typecheck:
 	env pnpm --filter web typecheck
