@@ -44,6 +44,7 @@ def ready(request):
 
 
 urlpatterns = [
+    path("api/v1/", include("apps.submissions.urls")),
     path("api/v1/", include("apps.problems.urls")),
     path("", index),
     path("admin/", admin.site.urls),

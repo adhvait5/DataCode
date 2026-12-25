@@ -31,4 +31,4 @@ The immutable result contains metric, score, verdict (ACCEPTED or BELOW_THRESHOL
 | MAE, MSE, RMSE | Numeric | Minimize | Unweighted mean over test rows |
 | R2 | Numeric | Maximize | Requires varying targets, negative scores allowed |
 
-Each seeded v1 folder contains private baseline.py and reference.py sources. Both baselines predict the training target mean. Churn uses logistic regression for its reference and housing uses linear regression with zone-specific area features. Phase 4 tests run each reviewed source separately as solution.py with public inputs only. Phase 5 will record scores, compare revisions' own benchmarks and validate thresholds before publication.
+Each seeded v1 folder contains private baseline.py and reference.py sources. Both baselines predict the training target mean. Churn uses logistic regression for its reference and housing uses linear regression with zone-specific area features. Phase 4 tests run each reviewed source separately as solution.py with public inputs only. Phase 5 records scores, compares revisions' own benchmarks and validates thresholds before publication.

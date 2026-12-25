@@ -50,3 +50,15 @@ runner-image:
 	docker build --platform linux/arm64 -t datacode-runner:phase4 packages/runner/image
 test-runner:
 	env DATACODE_TEST_RUNNER=1 .venv/bin/pytest -q -s tests/integration/test_runner.py
+
+.PHONY: worker publish-problems recover-submissions
+worker:
+	env PYTHONPATH=backend:. .venv/bin/celery -A config.celery:app worker --pool=solo --concurrency=1 --loglevel=INFO
+publish-problems:
+	$(DJANGO) publish_problems
+recover-submissions:
+	$(DJANGO) recover_submissions
+
+.PHONY: test-pipeline
+test-pipeline:
+	env DATACODE_TEST_PIPELINE=1 .venv/bin/pytest -q -s backend/tests/test_live_pipeline.py

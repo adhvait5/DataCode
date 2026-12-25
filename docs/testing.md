@@ -20,3 +20,7 @@ Phase 3 adds tests/evaluator to make test. Run `.venv/bin/python -m pytest tests
 The suite verifies user identity, capabilities, seccomp, no-new-privileges, public inputs, read-only mounts, scratch limits, network isolation, cgroup quotas, OOM handling, deadlines, combined log bounds, missing and oversized output, symbolic and hard links, FIFOs and container cleanup.
 
 Rebuild with `make runner-image` after supervisor changes. The Docker suite checks that detached children holding log pipes and a full PID table both allow the original predictions to be collected before the deadline. Each case also checks container cleanup.
+
+## Phase 5
+
+`make test-backend` covers publication, CSRF, identity scope, duplicate delivery, simulated broker failure, stale claims, transaction rollback, invalid predictions and best-score retention. After `make infra-up` and `make runner-image`, run `make test-pipeline` separately. It starts a solo Celery worker on a unique Redis queue with the PostgreSQL test database and temporary storage. Django's CSRF-enforcing test client polls real jobs for both seeded problems, checks Run Code, below-threshold submissions and a successful housing model, and verifies persisted progress. The regular suite skips this opt-in test.

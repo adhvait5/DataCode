@@ -1,6 +1,9 @@
 from common.admin import ProtectedAdmin
 from django.contrib import admin
 from django.core.exceptions import ValidationError
+from django.db import transaction
+
+from apps.submissions.tasks import publish
 
 from .models import Category, Problem, ProblemVersion
 from .services import check_revision, clone_draft
@@ -22,7 +25,15 @@ class ProblemAdmin(ProtectedAdmin):
 
 @admin.register(ProblemVersion)
 class RevisionAdmin(ProtectedAdmin):
-    actions = ("validate_draft", "new_draft")
+    actions = ("validate_draft", "new_draft", "publish_draft")
+
+    @admin.action(
+        description="Validate benchmarks and publish draft", permissions=["change"]
+    )
+    def publish_draft(self, request, queryset):
+        for revision in queryset.filter(status="DRAFT"):
+            transaction.on_commit(lambda pk=str(revision.pk): publish.delay(pk))
+            self.message_user(request, f"Requested benchmark validation for {revision}")
 
     @admin.action(description="Copy into a new draft revision", permissions=["add"])
     def new_draft(self, request, queryset):
